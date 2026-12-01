@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CravingsHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to right, rgba(15, 16, 20, 0.9), rgba(15, 16, 20, 0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-header h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .about-text h2 span {
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i> Cravings<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-controls">
+                <span id="userGreeting" class="user-greeting"></span>
+                <span id="authAction"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content" style="padding-top: 80px;">
+        <div class="about-header">
+            <h1>Our Story</h1>
+            <p>Serving happiness, one delicious bite at a time.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-image">
+                <img src="images/burger2.jpg" alt="Chef preparing food">
+            </div>
+            <div class="about-text">
+                <h2>The <span>CravingsHub</span> Journey</h2>
+                <p>Founded with a passion for exceptional food, CravingsHub started as a small local eatery and has grown into the city's favorite spot for premium fast food.</p>
+                <p>We believe that junk food doesn't have to mean junk quality. That's why we source only the freshest ingredients—crisp vegetables, farm-fresh meat, and artisanal bread—to craft the perfect meal for you.</p>
+                <p>Whether you're craving a cheesy slice of pizza, a juicy burger, or refreshing cold drinks, we guarantee a culinary experience that will leave you craving more.</p>
+                <br>
+                <a href="menu.html" class="btn btn-outline">Explore Our Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CravingsHub</h3>
+                <p>Premium quality fast food delivered right to your doorstep. Experience the taste of happiness every day.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> <span class="dynamic-phone"></span></li>
+                    <li><i class="fa-solid fa-envelope"></i> <span class="dynamic-email"></span></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <span class="dynamic-address"></span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CravingsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

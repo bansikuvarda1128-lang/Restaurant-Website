@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - CravingsHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .menu-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .menu-header h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .menu-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--border);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .menu-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: rgba(255, 94, 20, 0.4);
+        }
+
+        .item-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .item-img img {
+            transform: scale(1.1);
+        }
+        
+        .item-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(15, 16, 20, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .item-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-header h3 {
+            font-size: 1.4rem;
+            margin-right: 15px;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: var(--font-serif);
+        }
+
+        .item-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-buy {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i> Cravings<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-controls">
+                <span id="userGreeting" class="user-greeting"></span>
+                <span id="authAction"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content" style="padding-top: 80px;">
+        <div class="menu-header">
+            <h1>Our Menu</h1>
+            <p>Explore our wide variety of premium quality fast food. Fresh, hot, and insanely delicious. Everything starting at affordable prices.</p>
+        </div>
+
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="filter-btn" onclick="filterMenu('pizza')">Pizzas</button>
+            <button class="filter-btn" onclick="filterMenu('burger')">Burgers</button>
+            <button class="filter-btn" onclick="filterMenu('fries')">Fries & Sides</button>
+            <button class="filter-btn" onclick="filterMenu('drinks')">Cold Drinks</button>
+        </div>
+
+        <!-- The grid will be populated by JavaScript -->
+        <div class="menu-grid" id="menuGrid"></div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CravingsHub</h3>
+                <p>Premium quality fast food delivered right to your doorstep. Experience the taste of happiness every day.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> <span class="dynamic-phone"></span></li>
+                    <li><i class="fa-solid fa-envelope"></i> <span class="dynamic-email"></span></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <span class="dynamic-address"></span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CravingsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const products = [
+            // PIZZAS
+            { category: 'pizza', name: 'Margherita Supreme', price: 299, desc: 'Freshly baked dough topped with premium tomato sauce, mozzarella, and fresh basil.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Pepperoni Feast', price: 449, desc: 'A generous layer of spicy pepperoni slices, extra mozzarella cheese, and Italian herbs.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Farmhouse Special', price: 399, desc: 'Loaded with capsicum, tomatoes, onions, sweet corn, and black olives.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Tandoori Paneer', price: 499, desc: 'Spicy marinated paneer with onions, paprika, and tantalizing tandoori sauce.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'BBQ Chicken', price: 549, desc: 'Smoked chicken chunks, onions, and lots of cheese with tangy BBQ sauce.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Mexican Green Wave', price: 429, desc: 'A fusion of crunchy onions, crisp capsicum, tomatoes, and jalapeno.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Cheese Burst', price: 599, desc: 'Double layer of liquid cheese loaded inside the crust with premium toppings.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Spicy Chicken Supreme', price: 529, desc: 'Hot chicken slices, green chilies, and fiery peri-peri sauce.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Mushroom Delight', price: 379, desc: 'Fresh roasted mushrooms with garlic butter and rich mozzarella.', imgTopic: 'pizza' },
+            { category: 'pizza', name: 'Hawaiian Treat', price: 459, desc: 'Sweet pineapple chunks matched with ham and extra cheese.', imgTopic: 'pizza' },
+
+            // BURGERS
+            { category: 'burger', name: 'The Classic Beef', price: 249, desc: 'Juicy beef patty with fresh lettuce, tomatoes, pickles, and our signature sauce.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Double Cheese Smash', price: 349, desc: 'Two smashed patties loaded with extra American cheese, caramelized onions.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Crispy Veggie', price: 149, desc: 'Crunchy potato and peas patty topped with creamy eggless mayo and onions.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Paneer Makhani Burger', price: 199, desc: 'Indian style paneer patty coated with rich makhani gravy and fresh lettuce.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Spicy Chicken Zinger', price: 229, desc: 'Crispy fried chicken breast with spicy secret sauce and lettuce.', imgTopic: 'burger' },
+            { category: 'burger', name: 'BBQ Bacon Burger', price: 299, desc: 'Grilled chicken patty with smoked bacon, BBQ sauce, and cheddar.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Mushroom Swiss', price: 269, desc: 'A rich burger loaded with buttery mushrooms and melted Swiss cheese.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Fish Fillet Burger', price: 289, desc: 'Golden fried fish fillet with tartar sauce and crisp iceberg lettuce.', imgTopic: 'burger' },
+            { category: 'burger', name: 'Mexican Bean Burger', price: 189, desc: 'Spicy kidney bean patty with jalapenos, nachos, and salsa.' , imgTopic: 'burger'},
+            { category: 'burger', name: 'Tandoori Chicken Burger', price: 239, desc: 'Juicy tandoori grilled chicken with mint mayo and crunchy onions.', imgTopic: 'burger' },
+
+            // FRIES
+            { category: 'fries', name: 'Classic Salted Fries', price: 99, desc: 'Golden crisp premium french fries sprinkled with sea salt.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Peri Peri Fries', price: 129, desc: 'Crispy fries tossed in our secret spicy and tangy peri-peri seasoning.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Cheesy Loaded Fries', price: 179, desc: 'Fries smothered in hot liquid cheddar cheese and herbs.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Bacon Cheese Fries', price: 219, desc: 'Our signature cheese fries topped with crispy bacon bits.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Truffle Parmesan', price: 249, desc: 'Gourmet fries tossed in truffle oil and grated parmesan cheese.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Sweet Potato Fries', price: 149, desc: 'Healthy and delicious sweet potato strips fried to perfection.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Spicy Potato Wedges', price: 139, desc: 'Thick cut potato wedges seasoned with garlic and paprika.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Curly Fries', price: 159, desc: 'Fun spiral-cut potatoes deeply seasoned and crispy.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Nacho Fries', price: 199, desc: 'Fries topped with salsa, jalapeños, sour cream, and cheese.', imgTopic: 'french fries' },
+            { category: 'fries', name: 'Garlic Herb Fries', price: 119, desc: 'Crispy fries tossed in roasted garlic butter and fresh herbs.', imgTopic: 'french fries' },
+
+            // DRINKS
+            { category: 'drinks', name: 'Classic Cola', price: 59, desc: 'Chilled signature cola with crushed ice.', imgTopic: 'cola' },
+            { category: 'drinks', name: 'Fresh Lime Soda', price: 79, desc: 'Refreshing mix of freshly squeezed lemon, salt, and soda water.', imgTopic: 'cold drink' },
+            { category: 'drinks', name: 'Virgin Mojito', price: 129, desc: 'Muddled fresh mint leaves with lime juice and sparkling water.', imgTopic: 'mojito' },
+            { category: 'drinks', name: 'Blue Lagoon', price: 149, desc: 'Tropical blue curacao syrup topped with sprite and ice.', imgTopic: 'blue drink' },
+            { category: 'drinks', name: 'Cold Coffee', price: 139, desc: 'Thick and creamy cold coffee blended with vanilla ice cream.', imgTopic: 'cold coffee' },
+            { category: 'drinks', name: 'Strawberry Shake', price: 159, desc: 'Luscious strawberries blended with rich milk and cream.', imgTopic: 'strawberry shake' },
+            { category: 'drinks', name: 'Mango Smoothie', price: 169, desc: 'Seasonal fresh mangoes blended into a healthy smooth drink.', imgTopic: 'mango smoothie' },
+            { category: 'drinks', name: 'Oreo Frappe', price: 189, desc: 'Crushed Oreo cookies blended with milk, chocolate syrup, and ice.', imgTopic: 'frappe' },
+            { category: 'drinks', name: 'Peach Iced Tea', price: 119, desc: 'Brewed black tea infused with natural peach flavor over ice.', imgTopic: 'iced tea' },
+            { category: 'drinks', name: 'Watermelon Slush', price: 109, desc: 'Frozen fresh watermelon blended into a cooling summer treat.', imgTopic: 'watermelon drink' }
+        ];
+
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+
+            // Separate counts to keep track of index per category
+            let counters = { pizza: 1, burger: 1, fries: 1, drinks: 1 };
+
+            products.forEach((product) => {
+                const cat = product.category;
+                const idx = counters[cat];
+                counters[cat]++;
+
+                // Direct unbreakable local image links (ex: images/pizza1.jpg, images/burger2.jpg)
+                const imgUrl = `images/${cat}${idx}.jpg`;
+
+                const itemHTML = `
+                    <div class="menu-item" data-category="${product.category}">
+                        <div class="item-img">
+                            <span class="item-category">${product.category === 'fries' ? 'Fries & Sides' : product.category}</span>
+                            <img src="${imgUrl}" alt="${product.name}" loading="lazy">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-header">
+                                <h3>${product.name}</h3>
+                                <span class="item-price">₹${product.price}</span>
+                            </div>
+                            <p class="item-desc">${product.desc}</p>
+                            <a href="order.html" class="btn btn-primary btn-buy"><i class="fa-solid fa-cart-shopping"></i> Buy Now</a>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += itemHTML;
+            });
+        }
+
+        function filterMenu(category) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter items
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize menu
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+        });
+    </script>
+</body>
+</html>

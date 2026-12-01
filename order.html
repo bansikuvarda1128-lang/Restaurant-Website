@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - CravingsHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-header h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .checkout-card {
+            padding: 40px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .order-summary {
+            background-color: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 1px dashed var(--primary);
+        }
+
+        .order-summary h4 {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i> Cravings<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-controls">
+                <span id="userGreeting" class="user-greeting"></span>
+                <span id="authAction"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content" style="padding-top: 80px;">
+        <div class="checkout-container">
+            <div class="checkout-header">
+                <h1>Complete Your Order</h1>
+                <p>Provide your delivery details below to get your food hot and fresh.</p>
+            </div>
+
+            <div class="checkout-card glass-panel">
+                <div class="order-summary">
+                    <h4><i class="fa-solid fa-bag-shopping"></i> Secure Checkout</h4>
+                    <p style="color: #ddd; font-size: 0.9rem;">You are placing a confirmed order. Delivery is typically within 30-45 minutes.</p>
+                </div>
+
+                <form id="checkoutForm" onsubmit="submitOrder(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderName">Full Name</label>
+                            <input type="text" id="orderName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderEmail">Email Address</label>
+                            <input type="email" id="orderEmail" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderContact">Contact Number</label>
+                        <input type="tel" id="orderContact" placeholder="+91 xxxxx xxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderAddress">Delivery Address</label>
+                        <textarea id="orderAddress" rows="3" placeholder="Enter full street address, apartment no, landmark, etc." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderPincode">Pincode / Zip Code</label>
+                        <input type="text" id="orderPincode" placeholder="e.g. 362001" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 15px;">
+                        <i class="fa-solid fa-check"></i> Order Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Box HTML -->
+    <div class="alert-overlay" id="alertOverlay"></div>
+    <div class="custom-alert" id="customAlert">
+        <div class="icon"><i class="fa-regular fa-circle-check"></i></div>
+        <h2>Confirmed!</h2>
+        <p>Your order is confirmed, thank you.</p>
+        <button onclick="closeOrderAlert()" class="btn btn-primary">Continue Shopping</button>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CravingsHub</h3>
+                <p>Premium quality fast food delivered right to your doorstep. Experience the taste of happiness every day.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> <span class="dynamic-phone"></span></li>
+                    <li><i class="fa-solid fa-envelope"></i> <span class="dynamic-email"></span></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <span class="dynamic-address"></span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CravingsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Pre-fill name if user is logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = sessionStorage.getItem('foodWebUser');
+            if(user) {
+                document.getElementById('orderName').value = user;
+            }
+        });
+    </script>
+</body>
+</html>

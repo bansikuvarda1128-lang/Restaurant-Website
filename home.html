@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - CravingsHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 16, 20, 0.7), rgba(15, 16, 20, 0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 40px;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .featured-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .food-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            border-color: rgba(255, 94, 20, 0.3);
+        }
+
+        .food-img-container {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .food-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover .food-img-container img {
+            transform: scale(1.1);
+        }
+
+        .food-info {
+            padding: 25px;
+        }
+
+        .food-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .food-info p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i> Cravings<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-controls">
+                <span id="userGreeting" class="user-greeting"></span>
+                <span id="authAction"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content" style="padding-top: 0;">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Taste the <span>Extraordinary</span></h1>
+                <p>Premium quality burgers, authentic Italian pizzas, and refreshing cold drinks. Made with fresh ingredients to satisfy your ultimate cravings.</p>
+                <div class="cta-btns">
+                    <a href="menu.html" class="btn btn-primary">Order Now</a>
+                    <a href="menu.html" class="btn btn-outline">View Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="section-header">
+                <h2>Our Specialties</h2>
+                <p>Discover our most popular dishes, loved by thousands of foodies around the city.</p>
+            </div>
+
+            <div class="featured-grid">
+                <div class="food-card">
+                    <div class="food-img-container">
+                        <img src="images/burger1.jpg" alt="Premium Burger">
+                    </div>
+                    <div class="food-info">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="margin-bottom: 0;">The Big Bite Burger</h3>
+                            <span style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family: var(--font-serif);">₹249</span>
+                        </div>
+                        <p>Double beef patty, melted cheddar, fresh lettuce, and our secret hub sauce.</p>
+                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Order Now</a>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-img-container">
+                        <img src="images/pizza1.jpg" alt="Italian Pizza">
+                    </div>
+                    <div class="food-info">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="margin-bottom: 0;">Supreme Italian Pizza</h3>
+                            <span style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family: var(--font-serif);">₹599</span>
+                        </div>
+                        <p>Wood-fired pizza with fresh mozzarella, pepperoni, olives, and bell peppers.</p>
+                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Order Now</a>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-img-container">
+                        <img src="images/fries1.jpg" alt="French Fries">
+                    </div>
+                    <div class="food-info">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="margin-bottom: 0;">Classic French Fries</h3>
+                            <span style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family: var(--font-serif);">₹129</span>
+                        </div>
+                        <p>Golden, crispy, and perfectly salted crinkle-cut fries served with ketchup.</p>
+                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CravingsHub</h3>
+                <p>Premium quality fast food delivered right to your doorstep. Experience the taste of happiness every day.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> <span class="dynamic-phone"></span></li>
+                    <li><i class="fa-solid fa-envelope"></i> <span class="dynamic-email"></span></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <span class="dynamic-address"></span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CravingsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
